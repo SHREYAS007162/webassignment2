@@ -18,6 +18,12 @@
       <label for="email">Email</label>
       <input id="email" name="email" type="email" required>
 
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+
+      <label for="confirm_password">Confirm Password</label>
+      <input id="confirm_password" name="confirm_password" type="password" required>
+
       <label for="phone">Phone number</label>
       <input id="phone" name="phone" type="tel"
              pattern="[0-9]{10}" maxlength="10" required>

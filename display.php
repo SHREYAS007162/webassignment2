@@ -11,6 +11,8 @@ function field($key) {
 
 $name = field("name");
 $email = field("email");
+$password = $_POST["password"] ?? "";
+$confirm_password = $_POST["confirm_password"] ?? "";
 $phone = field("phone");
 $course = field("course");
 $semester = field("semester");
@@ -18,6 +20,8 @@ $semester = field("semester");
 if ($name === "" ||
     !filter_var($email, FILTER_VALIDATE_EMAIL) ||
     !preg_match('/^[0-9]{10}$/', $phone) ||
+    $password === "" ||
+    $password !== $confirm_password ||
     !in_array($course, ["B.E. CSE", "B.E. ECE", "B.E. Mechanical"], true) ||
     !in_array($semester, ["3", "5", "7"], true)) {
     http_response_code(400);
@@ -27,6 +31,7 @@ if ($name === "" ||
 $details = [
     "Full name" => $name,
     "Email" => $email,
+    "Password" => str_repeat("*", strlen($password)),
     "Phone" => $phone,
     "Course" => $course,
     "Semester" => $semester

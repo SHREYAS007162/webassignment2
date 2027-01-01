@@ -1,6 +1,8 @@
 $("#registration").on("submit", function (event) {
   const name = $("#name").val().trim();
   const email = $("#email").val().trim();
+  const password = $("#password").val();
+  const confirmPassword = $("#confirm_password").val();
   $("#error").text("");
 
   if (!name) {
@@ -15,6 +17,20 @@ $("#registration").on("submit", function (event) {
     event.preventDefault();
     $("#error").text("Please enter a valid email address.");
     $("#email").trigger("focus");
+    return;
+  }
+
+  if (!password) {
+    event.preventDefault();
+    $("#error").text("Please enter a password.");
+    $("#password").trigger("focus");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    event.preventDefault();
+    $("#error").text("Passwords do not match.");
+    $("#confirm_password").trigger("focus");
     return;
   }
 });
